@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehaboob K K — Ledger of Record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12213A;
+    --ink-soft:#1B3253;
+    --paper:#F7F5F0;
+    --paper-dim:#EFEBE1;
+    --green:#2F6F5E;
+    --green-dim:#DCE9E4;
+    --gold:#A97B2F;
+    --gold-bright:#C99A4A;
+    --charcoal:#1E2126;
+    --rule:#D8D2C4;
+    --rule-dark:rgba(247,245,240,0.18);
+    --max:1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--gold-bright); color:var(--ink);}
+
+  .num{font-family:'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    background:rgba(247,245,240,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .nav-mark span{color:var(--green);}
+  .nav-links{display:flex; gap:28px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;}
+  .nav-links a{text-decoration:none; color:var(--charcoal); opacity:0.7; position:relative; padding-bottom:2px;}
+  .nav-links a:hover{opacity:1;}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:-3px; width:0; height:1px; background:var(--green); transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a:focus-visible, a:focus-visible{outline:2px solid var(--green); outline-offset:3px;}
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  section{padding:96px 32px; max-width:var(--max); margin:0 auto;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--green); margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--green); display:inline-block;}
+
+  h2.section-title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(1.6rem, 3.4vw, 2.4rem);
+    margin:0 0 40px 0; color:var(--ink);
+  }
+
+  /* ---------- HERO / FOLIO COVER ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:150px 32px 90px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:6px double var(--gold-bright);
+  }
+  .hero-inner{max-width:var(--max); margin:0 auto; position:relative;}
+  .folio-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--gold-bright); border:1px solid rgba(201,154,74,0.5); padding:6px 14px; border-radius:2px;
+    display:inline-block; margin-bottom:34px;
+    opacity:0; animation:fadeUp .7s ease forwards; animation-delay:.15s;
+  }
+  h1.hero-name{
+    font-family:'Fraunces', serif; font-weight:700; font-size:clamp(2.6rem, 8vw, 5.4rem);
+    margin:0 0 6px 0; letter-spacing:-0.01em; line-height:1;
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.28s;
+  }
+  .hero-role{
+    font-family:'IBM Plex Sans', sans-serif; font-weight:500; font-size:clamp(1rem, 2.2vw, 1.3rem);
+    color:var(--paper); opacity:0.82; margin:0 0 34px 0; max-width:640px;
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.4s;
+  }
+  .hero-rule{height:1px; background:var(--rule-dark); margin:0 0 28px 0;}
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:8px 28px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:rgba(247,245,240,0.75);
+    margin-bottom:56px;
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.5s;
+  }
+  .hero-meta a{text-decoration:none; border-bottom:1px dotted rgba(247,245,240,0.4);}
+  .hero-meta a:hover{color:var(--gold-bright); border-color:var(--gold-bright);}
+
+  .balance-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--rule-dark); border-bottom:1px solid var(--rule-dark);
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.62s;
+  }
+  .balance-item{padding:20px 18px 20px 0; border-right:1px solid var(--rule-dark);}
+  .balance-item:last-child{border-right:none;}
+  .balance-num{font-family:'IBM Plex Mono', monospace; font-size:1.7rem; font-weight:600; color:var(--gold-bright);}
+  .balance-label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:rgba(247,245,240,0.6); margin-top:4px;}
+  @media (max-width:720px){
+    .balance-strip{grid-template-columns:repeat(2,1fr);}
+    .balance-item{border-bottom:1px solid var(--rule-dark); padding-bottom:16px; margin-bottom:4px;}
+  }
+
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- JOURNAL (achievements) ---------- */
+  .journal-entry{
+    display:grid; grid-template-columns:70px 1fr; gap:22px;
+    padding:26px 0; border-top:1px solid var(--rule);
+  }
+  .journal-entry:last-child{border-bottom:1px solid var(--rule);}
+  .journal-no{font-family:'IBM Plex Mono', monospace; color:var(--green); font-weight:600; font-size:0.95rem; padding-top:2px;}
+  .journal-no span{display:block; font-size:0.62rem; color:#8b8577; letter-spacing:0.1em; margin-top:2px;}
+  .journal-text p{margin:0; font-size:1.02rem;}
+
+  /* ---------- GENERAL LEDGER (experience) ---------- */
+  .ledger-card{
+    border:1px solid var(--rule); border-radius:3px; margin-bottom:22px; overflow:hidden;
+    background:#fff;
+  }
+  .ledger-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px;
+    padding:20px 24px; background:var(--paper-dim); border-bottom:1px solid var(--rule);
+  }
+  .ledger-folio{font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--green); text-transform:uppercase; letter-spacing:0.1em;}
+  .ledger-title{font-family:'Fraunces', serif; font-weight:600; font-size:1.28rem; color:var(--ink); margin:4px 0 2px 0;}
+  .ledger-company{font-size:0.92rem; color:#565049;}
+  .ledger-dates{font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--gold); white-space:nowrap; text-align:right; padding-top:4px;}
+  .ledger-body{padding:20px 24px;}
+  .ledger-body ul{margin:0; padding-left:20px;}
+  .ledger-body li{margin-bottom:9px; font-size:0.97rem;}
+  .ledger-body li:last-child{margin-bottom:0;}
+  @media (max-width:640px){
+    .ledger-head{flex-direction:column;}
+    .ledger-dates{text-align:left;}
+  }
+
+  /* ---------- TRIAL BALANCE (skills) ---------- */
+  .tb-table{width:100%; border-collapse:collapse; font-size:0.95rem;}
+  .tb-table th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--green); padding:10px 16px; border-bottom:2px solid var(--ink);
+  }
+  .tb-table td{padding:16px; border-bottom:1px solid var(--rule); vertical-align:top;}
+  .tb-table tr:last-child td{border-bottom:2px solid var(--ink);}
+  .tb-account{font-family:'Fraunces', serif; font-weight:600; color:var(--ink); white-space:nowrap; width:190px;}
+  .tb-table tbody tr:hover{background:var(--green-dim);}
+
+  /* ---------- NOTES (education / certs) ---------- */
+  .notes-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:760px){ .notes-grid{grid-template-columns:1fr;} }
+  .note-block h3{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--gold); margin:0 0 16px 0; padding-bottom:8px; border-bottom:1px solid var(--rule);
+  }
+  .note-line{display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px dashed var(--rule); font-size:0.94rem;}
+  .note-line:last-child{border-bottom:none;}
+  .note-line .yr{font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:#726c5f; white-space:nowrap;}
+
+  /* ---------- FOOTER / STATEMENT ---------- */
+  footer{
+    background:var(--ink); color:var(--paper); padding:80px 32px 40px; margin-top:40px;
+  }
+  .foot-inner{max-width:var(--max); margin:0 auto;}
+  .assurance{
+    font-family:'Fraunces', serif; font-style:italic; font-size:clamp(1.2rem,2.6vw,1.7rem); font-weight:500;
+    max-width:720px; line-height:1.5; margin-bottom:40px; color:var(--paper);
+  }
+  .contact-grid{display:flex; flex-wrap:wrap; gap:12px 40px; font-family:'IBM Plex Mono', monospace; font-size:0.85rem; margin-bottom:48px;}
+  .contact-grid a{text-decoration:none; border-bottom:1px dotted rgba(247,245,240,0.4);}
+  .contact-grid a:hover{color:var(--gold-bright); border-color:var(--gold-bright);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    border-top:1px solid var(--rule-dark); padding-top:24px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:rgba(247,245,240,0.5); letter-spacing:0.04em;
+  }
+
+  button.print-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;
+    background:transparent; border:1px solid var(--rule-dark); color:var(--paper); padding:9px 16px;
+    border-radius:2px; cursor:pointer; transition:all .2s ease;
+  }
+  button.print-btn:hover{background:var(--gold-bright); border-color:var(--gold-bright); color:var(--ink);}
+  button.print-btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-mark">M K K <span>·</span> Ledger</div>
+  <div class="nav-links">
+    <a href="#journal">Journal</a>
+    <a href="#ledger">General Ledger</a>
+    <a href="#trial-balance">Trial Balance</a>
+    <a href="#notes">Notes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="folio-tag">Folio No. 001 — Ledger of Record</div>
+    <h1 class="hero-name">Mehaboob K K</h1>
+    <p class="hero-role">Senior Accounts Officer · Product Cost Analyst · Finance Manager — 5+ years building accurate costing, compliance and reporting systems across manufacturing, consulting, FMCG and service industries.</p>
+    <div class="hero-rule"></div>
+    <div class="hero-meta">
+      <a href="mailto:mehaboobkk07@gmail.com">mehaboobkk07@gmail.com</a>
+      <a href="tel:+917994751516">+91 7994751516</a>
+      <span>Kerala, India</span>
+      <span>CMA Intermediate (ICAI)</span>
+    </div>
+
+    <div class="balance-strip">
+      <div class="balance-item">
+        <div class="balance-num">5+</div>
+        <div class="balance-label">Years Experience</div>
+      </div>
+      <div class="balance-item">
+        <div class="balance-num">5</div>
+        <div class="balance-label">Industries Served</div>
+      </div>
+      <div class="balance-item">
+        <div class="balance-num">GSTR‑1/3B/9</div>
+        <div class="balance-label">Compliance Filed</div>
+      </div>
+      <div class="balance-item">
+        <div class="balance-num">Tally · Zoho</div>
+        <div class="balance-label">Systems Run</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- JOURNAL — Key Achievements -->
+<section id="journal">
+  <div class="eyebrow">Journal — Key Entries</div>
+  <h2 class="section-title">Achievements Posted to Record</h2>
+
+  <div class="journal">
+    <div class="journal-entry">
+      <div class="journal-no">J‑01<span>Kaidora / Clockwell</span></div>
+      <div class="journal-text"><p>Led accounting operations at Clockwell Business Consultants as Accounts Head — overseeing accounts payable/receivable, payroll, general ledger, and compliance for the full organization.</p></div>
+    </div>
+    <div class="journal-entry">
+      <div class="journal-no">J‑02<span>Controls</span></div>
+      <div class="journal-text"><p>Implemented internal control frameworks and financial policies, improving reporting accuracy and reducing processing time.</p></div>
+    </div>
+    <div class="journal-entry">
+      <div class="journal-no">J‑03<span>Compliance</span></div>
+      <div class="journal-text"><p>Managed end-to-end GST compliance (GSTR‑1, 3B, 9) with strong working knowledge of TDS provisions and filing procedures, across multiple client engagements.</p></div>
+    </div>
+    <div class="journal-entry">
+      <div class="journal-no">J‑04<span>Advisory</span></div>
+      <div class="journal-text"><p>Delivered financial feasibility studies and project reports for clients at Nilambur Electricals, directly supporting business expansion decisions.</p></div>
+    </div>
+    <div class="journal-entry">
+      <div class="journal-no">J‑05<span>Cafe Latte</span></div>
+      <div class="journal-text"><p>Set up accounting infrastructure (Tally ERP 9) from scratch for a new F&amp;B business, enabling accurate financial tracking from day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERAL LEDGER — Work Experience (chronological folios) -->
+<section id="ledger">
+  <div class="eyebrow">General Ledger — Folios 01–05</div>
+  <h2 class="section-title">Work Experience</h2>
+
+  <div class="ledger-card reveal">
+    <div class="ledger-head">
+      <div>
+        <div class="ledger-folio">Folio 05 · Current</div>
+        <div class="ledger-title">Senior Accounts Officer &amp; Product Cost Analyst</div>
+        <div class="ledger-company">Kaidora, Kerala</div>
+      </div>
+      <div class="ledger-dates">Jan 2026 — Present</div>
+    </div>
+    <div class="ledger-body">
+      <ul>
+        <li>Develop detailed cost structures for new product launches — analyzing raw materials, labor, overheads, and packaging to establish accurate cost of production.</li>
+        <li>Fix selling prices for new products by evaluating total cost, desired profit margins, competitor pricing, and market positioning.</li>
+        <li>Prepare product-wise profitability reports and cost variance analyses to support pricing reviews and management decisions.</li>
+        <li>Manage overall finance operations including AP/AR, general ledger, cash flow monitoring, and month-end closing.</li>
+        <li>Ensure GST, TDS, and statutory compliance; manage tax filings and consult with auditors for smooth financial governance.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ledger-card reveal">
+    <div class="ledger-head">
+      <div>
+        <div class="ledger-folio">Folio 04</div>
+        <div class="ledger-title">Accounts Manager</div>
+        <div class="ledger-company">Clockwell Business Consultants, Kerala</div>
+      </div>
+      <div class="ledger-dates">Jul 2025 — Dec 2025</div>
+    </div>
+    <div class="ledger-body">
+      <ul>
+        <li>Directed all accounting operations including AP/AR, general ledger, payroll, and month-end/year-end closing.</li>
+        <li>Prepared, analyzed, and presented financial statements, budgets, and forecasts to senior management.</li>
+        <li>Ensured full statutory compliance across GST, TDS, income tax, and external/internal audit requirements.</li>
+        <li>Led and mentored the accounting team; designed and enforced internal controls and financial policies.</li>
+        <li>Produced detailed financial and client interaction reports, highlighting KPIs, variances, and recommendations.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ledger-card reveal">
+    <div class="ledger-head">
+      <div>
+        <div class="ledger-folio">Folio 03</div>
+        <div class="ledger-title">CMA Industrial Trainee</div>
+        <div class="ledger-company">MC Bed Works, Malappuram, Kerala</div>
+      </div>
+      <div class="ledger-dates">Dec 2023 — Mar 2025</div>
+    </div>
+    <div class="ledger-body">
+      <ul>
+        <li>Maintained daily accounting records — journal entries, ledgers, and vouchers — with high accuracy in Tally ERP.</li>
+        <li>Assisted in preparation of Profit &amp; Loss, Balance Sheet, and Trial Balance statements.</li>
+        <li>Performed bank, supplier, and customer account reconciliations; monitored petty cash.</li>
+        <li>Tracked outstanding receivables and payables, supporting timely settlement follow-ups.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ledger-card reveal">
+    <div class="ledger-head">
+      <div>
+        <div class="ledger-folio">Folio 02</div>
+        <div class="ledger-title">Freelance Accountant</div>
+        <div class="ledger-company">Cafe Latte, Nilambur, Kerala</div>
+      </div>
+      <div class="ledger-dates">Dec 2023 — Dec 2024</div>
+    </div>
+    <div class="ledger-body">
+      <ul>
+        <li>Set up and maintained complete accounting infrastructure using Tally ERP 9 and MS Excel for a new F&amp;B business.</li>
+        <li>Managed bookkeeping, journal entries, ledger reconciliation, and expense tracking daily.</li>
+        <li>Generated monthly, quarterly, and annual financial statements; oversaw AP/AR for timely cash flow management.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ledger-card reveal">
+    <div class="ledger-head">
+      <div>
+        <div class="ledger-folio">Folio 01</div>
+        <div class="ledger-title">Accountant</div>
+        <div class="ledger-company">Nilambur Electricals, Nilambur, Kerala</div>
+      </div>
+      <div class="ledger-dates">Apr 2019 — Mar 2022</div>
+    </div>
+    <div class="ledger-body">
+      <ul>
+        <li>Conducted internal audits to verify financial controls, accuracy, and policy compliance.</li>
+        <li>Prepared and filed GST returns (GSTR‑1, 3B, 9) on time; maintained detailed records including input tax credits.</li>
+        <li>Filed income tax, corporate tax, and other direct tax returns for clients accurately and on schedule.</li>
+        <li>Provided tax advisory services to clients, ensuring compliance with applicable tax laws.</li>
+        <li>Created project reports with financial analysis, feasibility studies, and projections; functioned as primary client contact.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRIAL BALANCE — Core Skills -->
+<section id="trial-balance">
+  <div class="eyebrow">Trial Balance — As at Present</div>
+  <h2 class="section-title">Core Skills</h2>
+
+  <table class="tb-table">
+    <thead>
+      <tr><th>Account</th><th>Particulars</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tb-account">Finance &amp; Accounting</td>
+        <td>Financial reporting, product costing, budgeting &amp; forecasting, cost control, ledger management, accounts finalization</td>
+      </tr>
+      <tr>
+        <td class="tb-account">Tax &amp; Compliance</td>
+        <td>GST (GSTR‑1/3B/9), TDS/TCS, income tax filing, corporate tax, internal auditing, statutory compliance</td>
+      </tr>
+      <tr>
+        <td class="tb-account">Software &amp; Tools</td>
+        <td>Tally ERP 9 / Tally Prime, MS Excel (advanced), MS Office, Zoho Books</td>
+      </tr>
+      <tr>
+        <td class="tb-account">Leadership</td>
+        <td>Team management, mentoring, internal controls design, financial policy implementation</td>
+      </tr>
+      <tr>
+        <td class="tb-account">Soft Skills</td>
+        <td>Client communication, problem-solving, time management, diligence, adaptability</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- NOTES TO ACCOUNTS — Education & Certifications -->
+<section id="notes">
+  <div class="eyebrow">Notes to Accounts</div>
+  <h2 class="section-title">Education &amp; Certifications</h2>
+
+  <div class="notes-grid">
+    <div class="note-block">
+      <h3>Note 1 — Education</h3>
+      <div class="note-line"><span>CMA Final — Pursuing</span><span class="yr">ICAI</span></div>
+      <div class="note-line"><span>CMA Intermediate</span><span class="yr">Dec 2023 · ICAI</span></div>
+      <div class="note-line"><span>BBA Finance</span><span class="yr">2019–2022 · Calicut University</span></div>
+    </div>
+    <div class="note-block">
+      <h3>Note 2 — Certifications</h3>
+      <div class="note-line"><span>SAP Finance &amp; Controlling (FI‑CO) — Power User Course</span></div>
+      <div class="note-line"><span>Business Intelligence &amp; Analytics — CMA Final Level, ICAI</span></div>
+      <div class="note-line"><span>E‑Filing Training — Income Tax Department</span></div>
+      <div class="note-line"><span>Microsoft Office Intermediate — Word, Excel, PowerPoint</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="foot-inner">
+    <p class="assurance">"In our opinion, the record above presents fairly, in all material respects, five years of disciplined accounting, costing and compliance work — ready to be put to use for your business."</p>
+    <div class="contact-grid">
+      <a href="mailto:mehaboobkk07@gmail.com">mehaboobkk07@gmail.com</a>
+      <a href="tel:+917994751516">+91 7994751516</a>
+      <span>Kerala, India</span>
+      <span>Languages: English (Professional), Malayalam (Native)</span>
+    </div>
+    <div class="foot-bottom">
+      <span>Ledger of Record — Mehaboob K K</span>
+      <button class="print-btn" onclick="window.print()">Download / Print as PDF</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
